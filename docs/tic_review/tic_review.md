@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: post
 title: TicWatch Pro X 折腾留档
 description: TicWatch Pro X 折腾留档，资源备份，碎碎念
 image: /assets/img/tic/2.webp
