@@ -43,6 +43,9 @@
     margin-bottom: 1rem;
   }
   .home-section-head h2 { margin: 0; font-size: 1.25rem; }
+  .home-section a,
+  .home-section a:hover,
+  .home-section a:visited,
   .home-more,
   .home-more:hover {
     text-decoration: none !important;
@@ -61,34 +64,34 @@
   }
   .home-cards {
     display: grid;
-    gap: 1.15rem;
+    gap: 1.25rem;
   }
   .home-card {
     display: flex !important;
     flex-direction: row !important;
-    align-items: flex-start;
-    gap: 1.25rem;
-    padding: 1.15rem 1.25rem !important;
-    border: none !important;
-    border-radius: 14px;
-    background: transparent !important;
-    transition: background-color 0.18s ease;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 136px;
+    padding: 1.5rem 1.75rem !important;
+    border-radius: 16px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
   }
-  .home-card:hover {
-    background: rgba(255, 255, 255, 0.06) !important;
+  .home-card:hover,
+  .home-card:focus-within {
+    background: rgba(255, 255, 255, 0.09) !important;
+    border-color: rgba(122, 162, 247, 0.45) !important;
   }
-  .home-card-thumb {
-    flex: 0 0 128px;
-    width: 128px;
-    display: block;
-    text-decoration: none !important;
-    background-image: none !important;
-  }
+  .home-card-thumb,
   .home-card-thumb img {
-    width: 128px !important;
-    height: 84px !important;
+    width: 160px !important;
+    height: 104px !important;
+    flex: 0 0 160px;
+    border-radius: 10px;
     object-fit: cover;
-    border-radius: 6px;
     display: block;
   }
   .home-card-body { min-width: 0; flex: 1; }
@@ -147,15 +150,17 @@
     .home-card {
       flex-direction: column !important;
       align-items: stretch;
-      gap: 0.75rem;
-      padding: 1rem 1.05rem !important;
-      border: 1px solid rgba(255, 255, 255, 0.14) !important;
-      border-radius: 14px;
+      min-height: 0;
+      gap: 0.85rem;
+      padding: 1.1rem 1.15rem !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      border-radius: 14px !important;
     }
     .home-card-thumb,
     .home-card-thumb img {
       width: 100% !important;
-      height: 168px !important;
+      flex: none;
+      height: 176px !important;
       border-radius: 10px;
     }
   }
