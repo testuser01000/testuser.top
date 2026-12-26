@@ -32,7 +32,7 @@
   }
   .hero-info { min-width: 0; flex: 1; }
   .hero-title { margin: 0 0 0.35rem; font-size: 1.9rem; line-height: 1.2; }
-  .hero-subtitle { margin: 0 0 0.6rem; opacity: 0.88; }
+  .hero-subtitle { margin: 0; opacity: 0.88; }
 
   /* 近期文章卡片 */
   .home-section { margin-top: 1.75rem; }
@@ -59,15 +59,18 @@
     content: none !important;
     display: none !important;
   }
-  .home-cards { display: grid; gap: 0.5rem; }
+  .home-cards {
+    display: grid;
+    gap: 1.15rem;
+  }
   .home-card {
     display: flex !important;
     flex-direction: row !important;
     align-items: flex-start;
-    gap: 1rem;
-    padding: 0.85rem 1rem !important;
+    gap: 1.25rem;
+    padding: 1.15rem 1.25rem !important;
     border: none !important;
-    border-radius: 12px;
+    border-radius: 14px;
     background: transparent !important;
     transition: background-color 0.18s ease;
   }
@@ -76,19 +79,24 @@
   }
   .home-card-thumb {
     flex: 0 0 128px;
+    width: 128px;
     display: block;
     text-decoration: none !important;
     background-image: none !important;
   }
   .home-card-thumb img {
-    width: 128px;
-    height: 84px;
+    width: 128px !important;
+    height: 84px !important;
     object-fit: cover;
     border-radius: 6px;
     display: block;
   }
   .home-card-body { min-width: 0; flex: 1; }
-  .home-card-body h3 { margin: 0 0 0.3rem; font-size: 1.05rem; line-height: 1.35; }
+  .home-card-body h3 {
+    margin: 0.25rem 0 0.45rem;
+    font-size: 1.12rem;
+    line-height: 1.35;
+  }
   .home-card-body h3 a,
   .home-card-body h3 a:hover {
     text-decoration: none !important;
@@ -100,11 +108,12 @@
   }
   .home-meta {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
     font-size: 0.82rem;
     opacity: 0.78;
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.5rem;
   }
   .home-crumbs a,
   .home-crumbs a:hover {
@@ -122,9 +131,31 @@
     overflow: hidden;
   }
 
+  /* 手机窄屏：保留大图竖排，加舒展边框与圆角 */
   @media (max-width: 640px) {
-    .hero-card, .home-card { flex-direction: column !important; align-items: stretch; }
-    .hero-avatar img { max-width: 96px; max-height: 96px; }
-    .home-card-thumb, .home-card-thumb img { width: 100%; height: 160px; }
+    .hero-card {
+      flex-direction: column !important;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 0 1rem;
+    }
+    .hero-avatar img {
+      max-width: 96px;
+      max-height: 96px;
+    }
+    .home-card {
+      flex-direction: column !important;
+      align-items: stretch;
+      gap: 0.75rem;
+      padding: 1rem 1.05rem !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      border-radius: 14px;
+    }
+    .home-card-thumb,
+    .home-card-thumb img {
+      width: 100% !important;
+      height: 168px !important;
+      border-radius: 10px;
+    }
   }
 </style>
