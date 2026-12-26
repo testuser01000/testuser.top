@@ -8,6 +8,8 @@
 <meta name="format-detection" content="telephone=no">
 
 <style>
+  .skip-to-main { display: none !important; }
+
   /* 顶部左右分栏 */
   .hero-card {
     display: flex;
@@ -70,31 +72,31 @@
     display: flex !important;
     flex-direction: row !important;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.65rem;
     width: 100%;
     box-sizing: border-box;
-    min-height: 136px;
-    padding: 1.35rem 1.75rem 1.35rem 1.5rem !important;
+    min-height: 156px;
+    padding: 1.75rem 2rem 1.75rem 2.25rem !important;
     border: none !important;
-    border-radius: 16px !important;
-    background: rgba(255, 255, 255, 0.04) !important;
+    border-radius: 18px !important;
+    background: transparent !important;
     transition: background-color 0.18s ease;
   }
   .home-card:hover,
   .home-card:focus-within {
-    background: rgba(255, 255, 255, 0.09) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
   }
   .home-card-thumb {
-    flex: 0 0 160px;
-    width: 160px;
-    margin-left: 0.25rem;
+    flex: 0 0 164px;
+    width: 164px;
+    margin-left: 0.75rem;
     display: block;
     text-decoration: none !important;
     background-image: none !important;
   }
   .home-card-thumb img {
-    width: 160px !important;
-    height: 104px !important;
+    width: 164px !important;
+    height: 108px !important;
     border-radius: 10px;
     object-fit: cover;
     display: block;
@@ -156,23 +158,30 @@
       flex-direction: column !important;
       align-items: stretch;
       min-height: 0;
-      gap: 0.9rem;
-      padding: 1.15rem 1.25rem !important;
+      gap: 1rem;
+      padding: 1.25rem 1.45rem !important;
       border: none !important;
-      border-radius: 14px !important;
+      border-radius: 16px !important;
+      background: transparent !important;
+    }
+    .home-card:hover,
+    .home-card:focus-within {
+      background: rgba(255, 255, 255, 0.08) !important;
     }
     .home-card-thumb {
       width: 100% !important;
       flex: none;
       margin-left: 0;
+      padding: 0 0.25rem;
+      box-sizing: border-box;
     }
     .home-card-thumb img {
       width: 100% !important;
-      height: 176px !important;
-      border-radius: 10px;
+      height: 184px !important;
+      border-radius: 12px;
     }
     .home-card-body {
-      padding: 0 0.15rem;
+      padding: 0 0.35rem;
     }
   }
 </style>
