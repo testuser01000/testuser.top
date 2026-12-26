@@ -17,18 +17,18 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   }
   .hero-avatar {
-    flex: 0 0 112px;
-    width: 112px;
-    height: 112px;
-    border-radius: 12px;
-    overflow: hidden;
+    flex: 0 0 auto;
     border: none;
+    background: none;
   }
   .hero-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
     display: block;
+    width: auto;
+    height: auto;
+    max-width: 128px;
+    max-height: 128px;
+    object-fit: contain;
+    border-radius: 8px;
   }
   .hero-info { min-width: 0; flex: 1; }
   .hero-title { margin: 0 0 0.35rem; font-size: 1.9rem; line-height: 1.2; }
@@ -59,17 +59,27 @@
     content: none !important;
     display: none !important;
   }
-  .home-cards { display: grid; gap: 1.25rem; }
+  .home-cards { display: grid; gap: 0.5rem; }
   .home-card {
     display: flex !important;
     flex-direction: row !important;
     align-items: flex-start;
     gap: 1rem;
-    padding: 0.5rem 0 !important;
+    padding: 0.85rem 1rem !important;
     border: none !important;
-    background: none !important;
+    border-radius: 12px;
+    background: transparent !important;
+    transition: background-color 0.18s ease;
   }
-  .home-card-thumb { flex: 0 0 128px; display: block; text-decoration: none !important; background-image: none !important; }
+  .home-card:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+  }
+  .home-card-thumb {
+    flex: 0 0 128px;
+    display: block;
+    text-decoration: none !important;
+    background-image: none !important;
+  }
   .home-card-thumb img {
     width: 128px;
     height: 84px;
@@ -83,8 +93,24 @@
   .home-card-body h3 a:hover {
     text-decoration: none !important;
     background-image: none !important;
+    transition: color 0.18s ease;
   }
-  .home-meta { display: flex; gap: 0.6rem; font-size: 0.82rem; opacity: 0.72; margin-bottom: 0.3rem; }
+  .home-card:hover .home-card-body h3 a {
+    color: #b794f4;
+  }
+  .home-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    opacity: 0.78;
+    margin-bottom: 0.3rem;
+  }
+  .home-crumbs a,
+  .home-crumbs a:hover {
+    text-decoration: none !important;
+    background-image: none !important;
+  }
   .home-desc {
     margin: 0;
     font-size: 0.9rem;
@@ -98,7 +124,7 @@
 
   @media (max-width: 640px) {
     .hero-card, .home-card { flex-direction: column !important; align-items: stretch; }
-    .hero-avatar { width: 96px; height: 96px; }
+    .hero-avatar img { max-width: 96px; max-height: 96px; }
     .home-card-thumb, .home-card-thumb img { width: 100%; height: 160px; }
   }
 </style>
