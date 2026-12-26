@@ -103,8 +103,9 @@
     background-image: none !important;
     transition: color 0.18s ease;
   }
-  .home-card:hover .home-card-body h3 a {
-    color: #b794f4;
+  .home-card:hover .home-card-body h3 a,
+  .home-card-body h3 a:hover {
+    color: #7aa2f7 !important;
   }
   .home-meta {
     display: flex;
@@ -131,7 +132,7 @@
     overflow: hidden;
   }
 
-  /* 手机窄屏：保留大图竖排，加舒展边框与圆角 */
+  /* 手机窄屏 */
   @media (max-width: 640px) {
     .hero-card {
       flex-direction: column !important;
