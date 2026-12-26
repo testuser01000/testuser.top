@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: home
 title: Ciallo～(∠・ω< )⌒★
 description: testuser 的博客，偶尔写点东西，品鉴些电子垃圾。
 nav_exclude: true
