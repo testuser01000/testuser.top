@@ -8,7 +8,7 @@
 <meta name="format-detection" content="telephone=no">
 
 <style>
-  /* 黑框 + 橙框：顶部左右分栏 */
+  /* 顶部左右分栏 */
   .hero-card {
     display: flex;
     align-items: center;
@@ -22,7 +22,7 @@
     height: 112px;
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: none;
   }
   .hero-avatar img {
     width: 100%;
@@ -33,9 +33,8 @@
   .hero-info { min-width: 0; flex: 1; }
   .hero-title { margin: 0 0 0.35rem; font-size: 1.9rem; line-height: 1.2; }
   .hero-subtitle { margin: 0 0 0.6rem; opacity: 0.88; }
-  .hero-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.88rem; opacity: 0.78; }
 
-  /* 红框：近期文章卡片横向排列 + 去圆点 */
+  /* 近期文章卡片 */
   .home-section { margin-top: 1.75rem; }
   .home-section-head {
     display: flex;
@@ -44,6 +43,11 @@
     margin-bottom: 1rem;
   }
   .home-section-head h2 { margin: 0; font-size: 1.25rem; }
+  .home-more,
+  .home-more:hover {
+    text-decoration: none !important;
+    background-image: none !important;
+  }
   .home-cards,
   .home-cards li {
     list-style: none !important;
@@ -55,18 +59,17 @@
     content: none !important;
     display: none !important;
   }
-  .home-cards { display: grid; gap: 0.9rem; }
+  .home-cards { display: grid; gap: 1.25rem; }
   .home-card {
     display: flex !important;
     flex-direction: row !important;
     align-items: flex-start;
     gap: 1rem;
-    padding: 0.85rem 1rem !important;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.02);
+    padding: 0.5rem 0 !important;
+    border: none !important;
+    background: none !important;
   }
-  .home-card-thumb { flex: 0 0 128px; display: block; }
+  .home-card-thumb { flex: 0 0 128px; display: block; text-decoration: none !important; background-image: none !important; }
   .home-card-thumb img {
     width: 128px;
     height: 84px;
@@ -75,11 +78,17 @@
     display: block;
   }
   .home-card-body { min-width: 0; flex: 1; }
-  .home-card-body h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
-  .home-meta { display: flex; gap: 0.6rem; font-size: 0.82rem; opacity: 0.75; margin-bottom: 0.35rem; }
+  .home-card-body h3 { margin: 0 0 0.3rem; font-size: 1.05rem; line-height: 1.35; }
+  .home-card-body h3 a,
+  .home-card-body h3 a:hover {
+    text-decoration: none !important;
+    background-image: none !important;
+  }
+  .home-meta { display: flex; gap: 0.6rem; font-size: 0.82rem; opacity: 0.72; margin-bottom: 0.3rem; }
   .home-desc {
     margin: 0;
     font-size: 0.9rem;
+    line-height: 1.5;
     opacity: 0.88;
     display: -webkit-box;
     -webkit-line-clamp: 2;
