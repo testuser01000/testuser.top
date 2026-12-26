@@ -1,0 +1,12 @@
+---
+layout: default
+---
+{{ content }}
+
+<section class="home-section">
+  <div class="home-section-head">
+    <h2>近期文章</h2>
+    <a class="home-more" href="{{ '/docs/posts.html' | relative_url }}">全部文章 <span aria-hidden="true">-></span></a>
+  </div>
+  {% include article-cards.html limit=5 %}
+</section>

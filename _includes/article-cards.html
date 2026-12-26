@@ -1,0 +1,23 @@
+{%- assign posts = site.pages | where: "layout", "post" | sort: "date" | reverse -%}
+<ul class="home-cards">
+  {%- for p in posts -%}
+    {%- if include.limit and forloop.index > include.limit -%}{%- break -%}{%- endif -%}
+    <li class="home-card">
+      <a class="home-card-thumb" href="{{ p.url | relative_url }}">
+        <img src="{{ p.image | default: '/assets/img/og-cover.png' | relative_url }}" width="112" height="80" loading="lazy" decoding="async" alt="{{ p.title | escape }}">
+      </a>
+      <div class="home-card-body">
+        <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+        <div class="home-meta">
+          <span class="home-crumbs"><a href="{{ '/docs/posts.html' | relative_url }}">{{ p.category | default: "文章" }}</a></span>
+          {%- if p.date -%}
+            <time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: '%Y/%m/%d' }}</time>
+          {%- endif -%}
+        </div>
+        {%- if p.description -%}
+          <p class="home-desc">{{ p.description }}</p>
+        {%- endif -%}
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>
