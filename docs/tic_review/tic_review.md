@@ -4,7 +4,7 @@ title: TicWatch Pro X 折腾留档
 description: TicWatch Pro X 折腾留档，资源备份，碎碎念
 image: /assets/img/tic/2.webp
 nav_exclude: true
-created_at: 2025-09-13
+date: 2025-09-13
 last_modified_at: 2026-11-23
 ---
 
@@ -16,7 +16,7 @@ last_modified_at: 2026-11-23
 
 退而求其次 这块表也是2021年的产物了，我买的时候还是在海鲜市场捡的二手（2025年3月）
 
-<p align="center"><img src="/assets/img/tic/2.webp" width="233" height="202" alt="TicWatch Pro X 手表实拍" decoding="async" fetchpriority="high"></p>
+<p align="center"><img src="/docs/tic_review/assets/2.webp" width="233" height="202" alt="TicWatch Pro X 手表实拍" decoding="async" fetchpriority="high"></p>
 
 > 头图镇压
 
@@ -30,9 +30,9 @@ last_modified_at: 2026-11-23
 - 系统bug也多
 
 <div style="display: flex; justify-content: center; align-items: center; gap: 3px; flex-wrap: wrap;">
-  <img src="/assets/img/tic/0.webp" alt="系统版本" style="width: 31%; min-width: 220px; height: auto;" loading="lazy" decoding="async">
-  <img src="/assets/img/tic/3.webp" alt="64位报错 只能安装32位应用" style="width: 31%; min-width: 220px; height: auto;" loading="lazy" decoding="async">
-  <img src="/assets/img/tic/2_bug.webp" alt="表盘神秘显示bug" style="width: 31%; min-width: 220px; height: auto;" loading="lazy" decoding="async">
+  <img src="/docs/tic_review/assets/0.webp" alt="系统版本" style="width: 31%; min-width: 220px; height: auto;" loading="lazy" decoding="async">
+  <img src="/docs/tic_review/assets/3.webp" alt="64位报错 只能安装32位应用" style="width: 31%; min-width: 220px; height: auto;" loading="lazy" decoding="async">
+  <img src="/docs/tic_review/assets/2_bug.webp" alt="表盘神秘显示bug" style="width: 31%; min-width: 220px; height: auto;" loading="lazy" decoding="async">
 </div>
 
 Wear OS工具箱、出门问问、Wear OS by Google 国行版等安装包，已留档到我的永硕E盘
@@ -51,4 +51,4 @@ Wear OS工具箱、出门问问、Wear OS by Google 国行版等安装包，已�
 
 2026/1/7 Mobvoi 发布新表 TicNote Watch，但是系统不是 Wear OS 了
 
-<p align="center"><img src="/assets/img/tic/1.webp" width="233" height="238" alt="还组一辈子wearos乐队么" loading="lazy" decoding="async"></p>
+<p align="center"><img src="/docs/tic_review/assets/1.webp" width="233" height="238" alt="还组一辈子wearos乐队么" loading="lazy" decoding="async"></p>
