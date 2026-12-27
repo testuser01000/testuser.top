@@ -2,7 +2,7 @@
 layout: post
 title: TicWatch Pro X 折腾留档
 description: TicWatch Pro X 折腾留档，资源备份，碎碎念
-image: /assets/img/tic/2.webp
+image: /docs/tic_review/assets/2.webp
 nav_exclude: true
 date: 2025-09-13
 last_modified_at: 2026-11-23
