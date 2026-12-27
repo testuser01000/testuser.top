@@ -144,7 +144,7 @@
   }
 
   /* 手机窄屏 */
-  @media (max-width: 500px) {
+    @media (max-width: 500px) {
     .home-card {
       grid-template-columns: 80px 1fr;
       gap: 0.75rem;
@@ -155,6 +155,12 @@
       width: 80px !important;
       height: 60px !important;
     }
-    .home-desc { display: none !important; }
+    .home-desc {
+      display: -webkit-box !important;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
   }
+
 </style>
