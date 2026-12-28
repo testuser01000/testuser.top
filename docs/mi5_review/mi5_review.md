@@ -2,7 +2,7 @@
 layout: post
 title: 小米5折腾记录
 description: 小米5折腾，刷机，降压记录。
-image: /docs/gemini_mi5/assets/mi5_android10.webp
+image: /docs/mi5_review/assets/mi5_android10.webp
 nav_exclude: true
 date: 2027-01-01
 last_modified_at: 2027-01-01
