@@ -1,7 +1,7 @@
 ---
-title: 日常记录
-description: testuser 的日常记录，偶尔写点东西在这里
+title: 杂谈
+description: testuser 的杂谈，偶尔写点东西在这里，可能也会带点日常记录
 ---
-# 目前啥也没写owo
+# 目录
 
-- 好懒不想动
+- 待施工
