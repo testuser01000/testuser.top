@@ -145,7 +145,7 @@
   }
 
   /* 手机窄屏 */
-    @media (max-width: 500px) {
+  @media (max-width: 500px) {
     .home-card {
       grid-template-columns: 80px 1fr;
       gap: 0.75rem;
@@ -164,9 +164,8 @@
       overflow: hidden;
     }
   }
-</style>
 
-<style>
+  /* 友链小头像 */
   .main-content .friend-avatar,
   body[data-page="links"] .main-content ul li img {
     width: 24px;
@@ -179,13 +178,13 @@
     cursor: default;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
-
   .main-content .friend-avatar:hover,
   body[data-page="links"] .main-content ul li img:hover {
     transform: scale(1.08);
     box-shadow: 0 0 0 2px #7aa2f7;
   }
 
+  /* 响应式网格兜底 */
   @media (max-width: 640px) {
     .main-content [data-grid="4"] {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -201,6 +200,7 @@
     }
   }
 
+  /* 灯箱遮罩、关闭按钮与左右切图 */
   .img-zoom-overlay {
     position: fixed;
     inset: 0;
@@ -212,11 +212,9 @@
     background: rgba(0, 0, 0, 0.9);
     cursor: zoom-out;
   }
-
   .img-zoom-overlay.is-open {
     display: flex;
   }
-
   .img-zoom-overlay img {
     max-width: 92vw;
     max-height: 88vh;
@@ -226,7 +224,6 @@
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
     cursor: default;
   }
-
   .img-zoom-close,
   .img-zoom-nav {
     position: fixed;
@@ -241,7 +238,6 @@
     transition: color 0.15s ease, background-color 0.15s ease;
     user-select: none;
   }
-
   .img-zoom-close {
     top: 16px;
     right: 18px;
@@ -250,7 +246,6 @@
     font-size: 24px;
     line-height: 1;
   }
-
   .img-zoom-nav {
     top: 50%;
     transform: translateY(-50%);
@@ -258,11 +253,9 @@
     height: 42px;
     font-size: 24px;
   }
-
   .img-zoom-prev { left: 16px; }
   .img-zoom-next { right: 16px; }
   .img-zoom-nav[hidden] { display: none; }
-
   .img-zoom-close:hover,
   .img-zoom-close:focus-visible,
   .img-zoom-nav:hover,
@@ -372,10 +365,15 @@
       var img = e.target.closest('img');
       if (!img || img.closest('.img-zoom-overlay') || img.closest('a')) return;
 
+      var isLinksPage =
+        document.body.dataset.page === 'links' ||
+        /\/docs\/links\/links\.html$/.test(window.location.pathname);
+
       if (
         img.closest('.side-bar, header, footer, nav') ||
-        img.closest('.hero, .profile, .avatar-header, .article-card, .post-card') ||
+        img.closest('.hero-card, .hero-avatar, .home-card, .home-card-thumb, .hero, .profile, .avatar-header, .article-card, .post-card') ||
         img.matches('.avatar, .site-avatar, .hero-avatar, .friend-avatar') ||
+        (isLinksPage && img.closest('ul li')) ||
         img.dataset.noZoom === 'true' ||
         img.closest('[data-no-zoom]')
       ) {
