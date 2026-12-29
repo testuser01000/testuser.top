@@ -36,11 +36,11 @@ last_modified_at: 2026-12-29
 
 这个内核并不带降压功能 所以让ai重新编译了个降压内核
 
-<div style="display: flex; justify-content: center; align-items: flex-start; gap: 6px; flex-wrap: wrap; margin: 1rem 0;">
-  <img src="/docs/mi5_review/assets/mi5_modules.webp" alt="降压模块，需搭配内核" style="width: 23%; min-width: 140px; height: auto;" loading="lazy" decoding="async">
-  <img src="/docs/mi5_review/assets/mi5_android10_kernel2.webp" alt="新内核" style="width: 23%; min-width: 140px; height: auto;" loading="lazy" decoding="async">
-  <img src="/docs/mi5_review/assets/mi5_scene4.webp" alt="Scene4 概览" style="width: 23%; min-width: 140px; height: auto;" loading="lazy" decoding="async">
-  <img src="/docs/mi5_review/assets/mi5_antutu.webp" alt="安兔兔跑分 377,386" style="width: 23%; min-width: 140px; height: auto;" loading="lazy" decoding="async">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 1rem 0;">
+  <img src="/docs/mi5_review/assets/mi5_modules.webp" alt="降压模块，需搭配内核" style="width: 100%; height: auto; display: block; border-radius: 6px; cursor: zoom-in;" loading="lazy" decoding="async">
+  <img src="/docs/mi5_review/assets/mi5_android10_kernel2.webp" alt="新内核" style="width: 100%; height: auto; display: block; border-radius: 6px; cursor: zoom-in;" loading="lazy" decoding="async">
+  <img src="/docs/mi5_review/assets/mi5_scene4.webp" alt="Scene4 概览" style="width: 100%; height: auto; display: block; border-radius: 6px; cursor: zoom-in;" loading="lazy" decoding="async">
+  <img src="/docs/mi5_review/assets/mi5_antutu.webp" alt="安兔兔跑分 377,386" style="width: 100%; height: auto; display: block; border-radius: 6px; cursor: zoom-in;" loading="lazy" decoding="async">
 </div>
 
 刷完发现好像没啥变化，可能是这个降压本来就没生效，也可能是这个cpu还是太烂了，很容易撞温控墙，然后💥
