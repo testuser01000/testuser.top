@@ -8,9 +8,11 @@
 <meta name="format-detection" content="telephone=no">
 
 <style>
+  /* ========================
+     1. 首页与通用布局
+     ======================== */
   .skip-to-main { display: none !important; }
 
-  /* 顶部左右分栏 */
   .hero-card {
     display: flex;
     align-items: center;
@@ -32,7 +34,7 @@
   .hero-title { margin: 0 0 0.35rem; font-size: 1.9rem; line-height: 1.2; }
   .hero-subtitle { margin: 0; opacity: 0.88; }
 
-  /* 近期文章 */
+  /* 近期文章卡片 */
   .home-section { margin-top: 1.75rem; }
   .home-section-head {
     display: flex;
@@ -130,7 +132,7 @@
   }
   .home-crumbs {
     position: relative;
-    z-index: 1;
+    z-index: 2;
   }
   .home-desc {
     margin: 0.25rem 0 0;
@@ -144,7 +146,6 @@
     overflow: hidden;
   }
 
-  /* 手机窄屏 */
   @media (max-width: 500px) {
     .home-card {
       grid-template-columns: 80px 1fr;
@@ -165,7 +166,9 @@
     }
   }
 
-  /* 友链小头像 */
+  /* ========================
+     2. 友链小头像
+     ======================== */
   .main-content .friend-avatar,
   body[data-page="links"] .main-content ul li img {
     width: 24px;
@@ -184,7 +187,9 @@
     box-shadow: 0 0 0 2px #7aa2f7;
   }
 
-  /* 响应式网格兜底 */
+  /* ========================
+     3. 文章多图网格兜底
+     ======================== */
   @media (max-width: 640px) {
     .main-content [data-grid="4"] {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -193,14 +198,11 @@
     .main-content [data-grid="3"] {
       grid-template-columns: 1fr !important;
     }
-    .img-zoom-nav {
-      width: 36px;
-      height: 36px;
-      font-size: 20px;
-    }
   }
 
-  /* 灯箱遮罩、关闭按钮与左右切图 */
+  /* ========================
+     4. 图片放大灯箱
+     ======================== */
   .img-zoom-overlay {
     position: fixed;
     inset: 0;
@@ -264,6 +266,13 @@
     background: rgba(52, 58, 70, 0.96);
     outline: none;
   }
+  @media (max-width: 640px) {
+    .img-zoom-nav {
+      width: 36px;
+      height: 36px;
+      font-size: 20px;
+    }
+  }
 </style>
 
 <script>
@@ -304,31 +313,61 @@
 
     var groupImgs = [];
     var currentIndex = -1;
-    var prevOverflow = '';
+    var prevBodyOverflow = '';
+    var prevHtmlOverflow = '';
     var lastTriggerImg = null;
+    var renderToken = 0;
 
     function getImgSrc(img) {
       return img.getAttribute('src') || img.currentSrc || img.src;
+    }
+
+    function lockScroll() {
+      prevHtmlOverflow = document.documentElement.style.overflow;
+      prevBodyOverflow = document.body.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function unlockScroll() {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
     }
 
     function renderAt(index) {
       if (!groupImgs.length) return;
       currentIndex = (index + groupImgs.length) % groupImgs.length;
       var target = groupImgs[currentIndex];
-      if (target.loading === 'lazy') target.loading = 'eager';
-      modalImg.src = getImgSrc(target);
-      modalImg.alt = target.alt || '';
+      var token = ++renderToken;
+      var nextSrc = getImgSrc(target);
+
       var showNav = groupImgs.length > 1;
       prevBtn.hidden = !showNav;
       nextBtn.hidden = !showNav;
+
+      var preloader = new Image();
+      preloader.src = nextSrc;
+      var apply = function () {
+        if (token !== renderToken) return;
+        modalImg.src = nextSrc;
+        modalImg.alt = target.alt || '';
+      };
+
+      if (preloader.complete) {
+        apply();
+      } else {
+        preloader.onload = apply;
+        preloader.onerror = apply;
+      }
     }
 
     function closeOverlay() {
+      renderToken++;
       overlay.classList.remove('is-open');
       modalImg.removeAttribute('src');
       groupImgs = [];
       currentIndex = -1;
-      document.body.style.overflow = prevOverflow;
+      unlockScroll();
       if (lastTriggerImg && typeof lastTriggerImg.focus === 'function') {
         lastTriggerImg.focus();
       }
@@ -367,7 +406,7 @@
 
       var isLinksPage =
         document.body.dataset.page === 'links' ||
-        /\/docs\/links\/links\.html$/.test(window.location.pathname);
+        /\/docs\/links(\/links(\.html)?)?\/?$/i.test(window.location.pathname);
 
       if (
         img.closest('.side-bar, header, footer, nav') ||
@@ -395,8 +434,7 @@
         currentIndex = 0;
       }
 
-      prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
+      lockScroll();
       renderAt(currentIndex);
       overlay.classList.add('is-open');
       closeBtn.focus();
