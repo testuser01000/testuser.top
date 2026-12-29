@@ -188,6 +188,40 @@
     height: auto;
     border-radius: 8px;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    cursor: default;
+  }
+  .img-zoom-close {
+    position: fixed;
+    top: 16px;
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(39, 39, 42, 0.85);
+    color: #e6e8eb;
+    font-size: 24px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .img-zoom-close:hover,
+  .img-zoom-close:focus-visible {
+    color: #7aa2f7;
+    background: rgba(52, 58, 70, 0.95);
+    outline: none;
+  }
+  @media (max-width: 640px) {
+    .main-content [data-grid="4"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .main-content [data-grid="2"],
+    .main-content [data-grid="3"] {
+      grid-template-columns: 1fr !important;
+    }
   }
 </style>
 
@@ -198,7 +232,14 @@ document.addEventListener('DOMContentLoaded', function () {
   overlay.setAttribute('role', 'dialog');
   overlay.setAttribute('aria-modal', 'true');
 
+  var closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'img-zoom-close';
+  closeBtn.setAttribute('aria-label', '关闭图片预览');
+  closeBtn.innerHTML = '&times;';
+
   var modalImg = document.createElement('img');
+  overlay.appendChild(closeBtn);
   overlay.appendChild(modalImg);
   document.body.appendChild(overlay);
 
@@ -207,7 +248,17 @@ document.addEventListener('DOMContentLoaded', function () {
     modalImg.removeAttribute('src');
   }
 
-  overlay.addEventListener('click', closeOverlay);
+  closeBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    closeOverlay();
+  });
+
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) {
+      closeOverlay();
+    }
+  });
+
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
       closeOverlay();
@@ -216,11 +267,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.addEventListener('click', function (e) {
     var img = e.target.closest('.main-content img');
-    if (!img || img.closest('.img-zoom-overlay')) return;
+    if (!img || img.closest('.img-zoom-overlay') || img.closest('a')) return;
     e.preventDefault();
     modalImg.src = img.currentSrc || img.src;
     modalImg.alt = img.alt || '';
     overlay.classList.add('is-open');
+    closeBtn.focus();
   });
 });
 </script>
