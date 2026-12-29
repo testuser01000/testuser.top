@@ -225,6 +225,86 @@
   }
 </style>
 
+<style>
+  .img-zoom-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.9);
+    cursor: zoom-out;
+  }
+  .img-zoom-overlay.is-open {
+    display: flex;
+  }
+  .img-zoom-overlay img {
+    max-width: 92vw;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    cursor: default;
+  }
+  .img-zoom-close,
+  .img-zoom-nav {
+    position: fixed;
+    border: none;
+    border-radius: 999px;
+    background: rgba(39, 39, 42, 0.88);
+    color: #e6e8eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+    user-select: none;
+  }
+  .img-zoom-close {
+    top: 16px;
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    font-size: 24px;
+    line-height: 1;
+  }
+  .img-zoom-nav {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    font-size: 24px;
+  }
+  .img-zoom-prev { left: 16px; }
+  .img-zoom-next { right: 16px; }
+  .img-zoom-nav[hidden] { display: none; }
+  .img-zoom-close:hover,
+  .img-zoom-close:focus-visible,
+  .img-zoom-nav:hover,
+  .img-zoom-nav:focus-visible {
+    color: #7aa2f7;
+    background: rgba(52, 58, 70, 0.96);
+    outline: none;
+  }
+  @media (max-width: 640px) {
+    .main-content [data-grid="4"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .main-content [data-grid="2"],
+    .main-content [data-grid="3"] {
+      grid-template-columns: 1fr !important;
+    }
+    .img-zoom-nav {
+      width: 36px;
+      height: 36px;
+      font-size: 20px;
+    }
+  }
+</style>
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var overlay = document.createElement('div');
@@ -238,14 +318,50 @@ document.addEventListener('DOMContentLoaded', function () {
   closeBtn.setAttribute('aria-label', '关闭图片预览');
   closeBtn.innerHTML = '&times;';
 
+  var prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
+  prevBtn.className = 'img-zoom-nav img-zoom-prev';
+  prevBtn.setAttribute('aria-label', '上一张');
+  prevBtn.innerHTML = '&#8249;';
+
+  var nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'img-zoom-nav img-zoom-next';
+  nextBtn.setAttribute('aria-label', '下一张');
+  nextBtn.innerHTML = '&#8250;';
+
   var modalImg = document.createElement('img');
   overlay.appendChild(closeBtn);
+  overlay.appendChild(prevBtn);
+  overlay.appendChild(nextBtn);
   overlay.appendChild(modalImg);
   document.body.appendChild(overlay);
+
+  var groupImgs = [];
+  var currentIndex = -1;
+  var prevOverflow = '';
+
+  function getImgSrc(img) {
+    return img.getAttribute('src') || img.currentSrc || img.src;
+  }
+
+  function renderAt(index) {
+    if (!groupImgs.length) return;
+    currentIndex = (index + groupImgs.length) % groupImgs.length;
+    var target = groupImgs[currentIndex];
+    modalImg.src = getImgSrc(target);
+    modalImg.alt = target.alt || '';
+    var showNav = groupImgs.length > 1;
+    prevBtn.hidden = !showNav;
+    nextBtn.hidden = !showNav;
+  }
 
   function closeOverlay() {
     overlay.classList.remove('is-open');
     modalImg.removeAttribute('src');
+    groupImgs = [];
+    currentIndex = -1;
+    document.body.style.overflow = prevOverflow;
   }
 
   closeBtn.addEventListener('click', function (e) {
@@ -253,24 +369,52 @@ document.addEventListener('DOMContentLoaded', function () {
     closeOverlay();
   });
 
+  prevBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    renderAt(currentIndex - 1);
+  });
+
+  nextBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    renderAt(currentIndex + 1);
+  });
+
   overlay.addEventListener('click', function (e) {
-    if (e.target === overlay) {
-      closeOverlay();
-    }
+    if (e.target === overlay) closeOverlay();
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
-      closeOverlay();
-    }
+    if (!overlay.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeOverlay();
+    if (e.key === 'ArrowLeft' && groupImgs.length > 1) renderAt(currentIndex - 1);
+    if (e.key === 'ArrowRight' && groupImgs.length > 1) renderAt(currentIndex + 1);
   });
 
   document.addEventListener('click', function (e) {
     var img = e.target.closest('.main-content img');
-    if (!img || img.closest('.img-zoom-overlay') || img.closest('a')) return;
+    if (!img) return;
+    if (
+      img.closest('.img-zoom-overlay') ||
+      img.closest('a') ||
+      img.closest('.hero, .profile, .avatar-header, .article-card, .post-card') ||
+      img.matches('.avatar, .site-avatar, .hero-avatar')
+    ) {
+      return;
+    }
     e.preventDefault();
-    modalImg.src = img.currentSrc || img.src;
-    modalImg.alt = img.alt || '';
+
+    var container = img.closest('[data-grid]');
+    if (container) {
+      groupImgs = Array.prototype.slice.call(container.querySelectorAll('img'));
+      currentIndex = groupImgs.indexOf(img);
+    } else {
+      groupImgs = [img];
+      currentIndex = 0;
+    }
+
+    prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    renderAt(currentIndex);
     overlay.classList.add('is-open');
     closeBtn.focus();
   });

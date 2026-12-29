@@ -5,7 +5,7 @@ description: TicWatch Pro X 折腾留档，资源备份，碎碎念
 image: /docs/tic_review/assets/2.webp
 nav_exclude: true
 date: 2025-09-13
-last_modified_at: 2026-11-23
+last_modified_at: 2026-12-29
 ---
 
 # TicWatch Pro X 折腾留档
@@ -35,19 +35,14 @@ last_modified_at: 2026-11-23
   <img src="/docs/tic_review/assets/2_bug.webp" alt="表盘神秘显示 bug" style="width: 100%; height: auto; display: block; border-radius: 6px; cursor: zoom-in;" loading="lazy" decoding="async">
 </div>
 
-Wear OS 工具箱、出门问问、Wear OS by Google 国行版等安装包，已留档到我的永硕 E 盘。
+## 资源留档
 
-欢迎来我的网盘下载或者上传文件：
-
-[点我前往 testuser 的避难所](https://testuser.ysepan.com/)
+- 安装包备份：Wear OS 工具箱、出门问问、Wear OS by Google 国行版等，已留档到永硕 E 盘
+- 网盘入口：支持下载或上传文件 —— [点我前往 testuser 的避难所](https://testuser.ysepan.com/)
 
 ## 碎碎念
 
-它不是一块出色的全智能表，但是可玩性方面很独一无二，能刷国际版 Wear OS 3 还能 root。
-
-也陪我度过了高中好几个月的晚自习。
-
-成也因 Wear OS，败也因 Wear OS。
+它不是一块出色的全智能表，但是可玩性方面很独一无二，能刷国际版 Wear OS 3 还能 root。也陪我度过了高中好几个月的晚自习，成也因 Wear OS，败也因 Wear OS。
 
 2026/1/7 Mobvoi 发布新表 TicNote Watch，但是系统不是 Wear OS 了。
 
